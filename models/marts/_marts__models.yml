@@ -84,7 +84,7 @@ models:
 
       - name: humidity
         description: '{{ doc("col_humidity") }}'
-        data_type: numeric # Or integer if it's a whole number percentage
+        data_type: NUMBER(38,0) # Or integer if it's a whole number percentage
 
       - name: wind_speed
         description: '{{ doc("col_wind_speed") }}'
@@ -96,7 +96,7 @@ models:
 
       - name: city_lat_bucket
         description: '{{ doc("col_city_lat_bucket") }}'
-        data_type: NUMBER
+        data_type: NUMBER(38,0)
 
       - name: city_longitude
         description: '{{ doc("col_city_longitude") }}'
@@ -104,7 +104,7 @@ models:
 
       - name: city_lon_bucket
         description: '{{ doc("col_city_lon_bucket") }}'
-        data_type: NUMBER
+        data_type: NUMBER(38,0)
 
       - name: city_location
         description: '{{ doc("col_city_location") }}'

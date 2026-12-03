@@ -6,6 +6,18 @@ https://hub.getdbt.com/
 
 https://dbt-labs.github.io/dbt-project-evaluator/latest/
 
+## Serve docs
+
+### Option 1
+```shell
+python3 -m http.server 8080 --directory target
+```
+
+### Option 2
+```shell
+dbt docs serve
+```
+
 
 ## dbt commands
 
@@ -24,3 +36,5 @@ dbt run-operation get_watermark --args '{database_name: stg_dw,  table_name: int
 dbt retry
 
 dbt build --select state:modified+
+
+dbt docs serve

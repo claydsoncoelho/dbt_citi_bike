@@ -41,7 +41,7 @@ with
 
         from source
         where start_station_latitude > 0 
-        and starttime between {{ last_extracted_date }} and dateadd(day, {{ env_var('DBT_EXTRACTION_WINDOW_IN_DAYS') }}, {{ last_extracted_date }})
+        and starttime between {{ last_extracted_date }} and dateadd(day, {{ var('dbt_extraction_window_in_days') }}, {{ last_extracted_date }})
     ),
 
     add_columns as (

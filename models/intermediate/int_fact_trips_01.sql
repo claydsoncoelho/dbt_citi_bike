@@ -65,7 +65,7 @@ with
 
         from source
 
-        where start_time between {{ last_extracted_date }} and dateadd(day, {{ env_var('DBT_EXTRACTION_WINDOW_IN_DAYS') }}, {{ last_extracted_date }})
+        where start_time between {{ last_extracted_date }} and dateadd(day, {{ var('dbt_extraction_window_in_days') }}, {{ last_extracted_date }})
     ),
 
     stg_fact_01 as (
