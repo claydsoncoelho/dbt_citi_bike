@@ -1,0 +1,39 @@
+name: dbt CI/CD
+
+on:
+  pull_request:
+    branches: [prod]
+  push:
+    branches: [prod]
+
+jobs:
+  dbt-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt-snowflake
+        run: pip install dbt-snowflake
+
+      - name: Write Snowflake private key
+        if: secrets.SNOWFLAKE_PRIVATE_KEY != ''
+        run: |
+          printf '%s\n' "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > /tmp/rsa_key.p8
+          chmod 600 /tmp/rsa_key.p8
+
+      - name: Run dbt build
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ vars.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ vars.SNOWFLAKE_USER }}
+          SNOWFLAKE_PROD_ROLE: ${{ vars.SNOWFLAKE_PROD_ROLE }}
+          SNOWFLAKE_WAREHOUSE: ${{ vars.SNOWFLAKE_WAREHOUSE }}
+          SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DATABASE }}
+          SNOWFLAKE_PROD_SCHEMA: ${{ vars.SNOWFLAKE_PROD_SCHEMA }}
+        run: |
+          dbt deps
+          dbt debug --profiles-dir . --target prod
+          dbt build --profiles-dir . --target prod

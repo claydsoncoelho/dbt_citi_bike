@@ -1,0 +1,50 @@
+jaffle_shop:
+    target: dev
+    outputs:
+        dev:
+            type: snowflake
+            threads: 16
+            account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+            user: "{{ env_var('SNOWFLAKE_USER') }}"
+            database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+            warehouse: 
+            schema: "DEV_{{ env_var('SNOWFLAKE_DEV_SCHEMA') }}"
+            password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+            role: "{{ env_var('SNOWFLAKE_DEV_ROLE') }}"
+      
+      
+citi_bike:
+    target: dev
+    outputs:
+        dev:
+            type: snowflake
+            threads: 16
+            account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+            user: "{{ env_var('SNOWFLAKE_USER') }}"
+            database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+            warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+            schema: "DEV_{{ env_var('SNOWFLAKE_DEV_SCHEMA') }}"
+            password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+            role: "{{ env_var('SNOWFLAKE_DEV_ROLE') }}"
+      
+        test:
+            type: snowflake
+            threads: 16
+            account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+            user: "{{ env_var('SNOWFLAKE_USER') }}"
+            private_key_path: /tmp/rsa_key.p8
+            database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+            warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+            schema: "{{ env_var('SNOWFLAKE_TEST_SCHEMA') }}"
+            role: "{{ env_var('SNOWFLAKE_TEST_ROLE') }}"
+            
+        prod:
+            type: snowflake
+            threads: 16
+            account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+            user: "{{ env_var('SNOWFLAKE_USER') }}"
+            private_key_path: /tmp/rsa_key.p8
+            database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+            warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+            schema: "{{ env_var('SNOWFLAKE_PROD_SCHEMA') }}"
+            role: "{{ env_var('SNOWFLAKE_PROD_ROLE') }}"

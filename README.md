@@ -38,3 +38,9 @@ dbt retry
 dbt build --select state:modified+
 
 dbt docs serve
+
+## Deployment options
+
+- GitHub Actions CI/CD workflow
+- dbt Projects inside Snowflake
+- Orchestrated pipeline
