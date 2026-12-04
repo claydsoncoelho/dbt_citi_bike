@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dbt-snowflake
-        run: pip install dbt-snowflake
+      - name: Install dbt
+        run: pip install "dbt==2.0.13"
 
       - name: Write Snowflake private key
         run: |
