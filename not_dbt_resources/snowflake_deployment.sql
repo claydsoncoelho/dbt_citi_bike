@@ -33,7 +33,7 @@ DESC STORAGE INTEGRATION citi_bike_storage_integration;
 -- End of manual process. 
 --------------------------------------------------------------------------
 
---------------------------------------------------------------------------
+
 -- Roles
 -- ROLE_INGESTION	Used for ingestion tools to ingest data into Snowflake Raw database only.
 -- DEV_ROLE_TRANSFORMATION	Used by dbt for data transformation across Snowflake DEV databases.
@@ -80,7 +80,7 @@ GRANT USAGE ON WAREHOUSE COMPUTE_WH TO ROLE PROD_ROLE_REPORT;
 
 --------------------------------------------------------------------------
 -- Databases
--- RAW.JAFFLE_SHOP
+-- RAW.CITI_BIKE
 -- STG_DATASTORE.TEST
 -- STG_DATASTORE.PROD
 -- DATASTORE.TEST
@@ -201,6 +201,17 @@ CREATE OR REPLACE TABLE RAW.CITI_BIKE.WEATHER_NYC (
     METADATA_FILE_LAST_MODIFIED TIMESTAMP
 );
 
+-- mkdir -p ~/.ssh/snowflake && chmod 700 ~/.ssh/snowflake
+-- openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out ~/.ssh/snowflake/rsa_key.p8 -nocrypt
+-- chmod 600 ~/.ssh/snowflake/rsa_key.p8
+
+-- openssl rsa -in ~/.ssh/snowflake/rsa_key.p8 -pubout -out ~/.ssh/snowflake/rsa_key.pub
+
+-- cat ~/.ssh/snowflake/rsa_key.pub
+
+-- USE ROLE SECURITYADMIN;
+-- ALTER USER clay01 SET RSA_PUBLIC_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...';
+
 
 --------------------------------------------------------------------------
 -- Stages and File Formats
@@ -281,9 +292,9 @@ COPY INTO RAW.CITI_BIKE.WEATHER_NYC from (
 -- cat rsa_private_key.p8
 -- then:
 
-ALTER USER clay01 SET RSA_PUBLIC_KEY='-----BEGIN PUBLIC KEY-----
-MIIBIjchange me
------END PUBLIC KEY-----';
+-- ALTER USER clay01 SET RSA_PUBLIC_KEY='-----BEGIN PUBLIC KEY-----
+-- MIIBIjchange me
+-- -----END PUBLIC KEY-----';
 
 -- **Upload the Private Key to dbt:**
 -- Go to that **Credentials** page you were looking at, select **Key pair**, and upload the `dbt_key.pem` file.
