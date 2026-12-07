@@ -8,7 +8,7 @@ metadata:
   dbt.version: 2.0.2
   dbt.source_path: skills/fixing-dbt-project-evaluator-violations
   dbt.source_hash: sha256:112158395b47e5d4d798572bec7ec00e9628a2921a680cdc2ccd78275d37f3d2
-  dbt.installed_at: 2026-12-02T21:53:00.248405063+00:00
+  dbt.installed_at: 2026-12-07T01:00:40.247271358+00:00
 ---
 
 # Fixing dbt_project_evaluator violations

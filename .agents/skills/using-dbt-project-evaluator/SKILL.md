@@ -8,7 +8,7 @@ metadata:
   dbt.version: 2.0.2
   dbt.source_path: skills/using-dbt-project-evaluator
   dbt.source_hash: sha256:3fc131bd918c5849bbdb389285e812f11e14fc043fa1383b680775115c1fd684
-  dbt.installed_at: 2026-12-02T21:53:00.250849643+00:00
+  dbt.installed_at: 2026-12-07T01:00:40.248190085+00:00
 ---
 
 # Using dbt_project_evaluator (version 2)

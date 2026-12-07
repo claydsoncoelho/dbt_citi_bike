@@ -8,7 +8,7 @@ metadata:
   dbt.version: 2.0.2
   dbt.source_path: skills/migrating-dbt-project-evaluator-to-v2
   dbt.source_hash: sha256:333477dcf12dc2c75c23085daf1de01dd19fb5b59c2a52ebec80b0de2d48f9ef
-  dbt.installed_at: 2026-12-02T21:53:00.249650044+00:00
+  dbt.installed_at: 2026-12-07T01:00:40.247683580+00:00
 ---
 
 # Migrating dbt_project_evaluator from version 1 to version 2

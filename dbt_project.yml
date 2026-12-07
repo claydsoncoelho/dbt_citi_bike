@@ -10,8 +10,8 @@ vars:
   min_date: "1900-01-01 00:00:00"
   max_date: "9999-12-31 00:00:00"
   citi_bike_start_date: "2019-01-01 00:01:47.401"
-  dbt_extraction_window_in_days: 7
-  dbt_project_evaluator_exceptions:
+  extraction_window_in_days: 7
+  project_evaluator_exceptions:
     fct_root_models:
       - dim_date  # Date dimension intentionally has no source
 
@@ -24,8 +24,6 @@ test-paths: ["tests"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
-
-target-path: "target"  # directory which will store compiled SQL files
 clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
@@ -46,21 +44,20 @@ models:
 
     staging:
       +tags: "staging"
-      +database: STG_DATASTORE
+      +schema: STAGING
       +materialized: view
       +docs:
         node_color: "#008000"
-        
     intermediate:
       +tags: "intermediate"
-      +database: STG_DW
+      +schema: STAGING
       +materialized: view
       +docs:
         node_color: "#004b23"
 
     marts:
       +tags: "marts"
-      +database: DW
+      +schema: DW
       +materialized: table
       +docs:
         node_color: "#132a13"
@@ -68,16 +65,16 @@ models:
     
 snapshots:
   citi_bike:
-    +target_database: DATASTORE
+    +schema: DATASTORE
     +dbt_valid_to_current: "to_date('9999-12-31')"
     +docs:
       node_color: "#006400"
-    
+
 
 seeds:
   citi_bike:
     dbt_project_evaluator_seeds:
-      +database: DBT_PROJECT_EVALUATOR
+      +schema: DBT_PROJECT_EVALUATOR
 
 
 # dbt_project_evaluator macro to test project's development quality
@@ -88,3 +85,4 @@ dispatch:
 
 flags:
   ai_provider: gemini
+  require_generic_test_arguments_property: true
