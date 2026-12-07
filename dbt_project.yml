@@ -4,7 +4,7 @@
 name: 'citi_bike'
 
 # This setting configures which "profile" dbt uses for this project.
-profile: citi_bike
+profile: 'default'
 
 vars:
   min_date: "1900-01-01 00:00:00"
