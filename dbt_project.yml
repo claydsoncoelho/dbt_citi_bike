@@ -11,9 +11,6 @@ vars:
   max_date: "9999-12-31 00:00:00"
   citi_bike_start_date: "2019-01-01 00:01:47.401"
   extraction_window_in_days: 7
-  project_evaluator_exceptions:
-    fct_root_models:
-      - dim_date  # Date dimension intentionally has no source
 
 # These configurations specify where dbt should look for different types of files.
 # The `model-paths` config, for example, states that models in this project can be
@@ -48,6 +45,7 @@ models:
       +materialized: view
       +docs:
         node_color: "#008000"
+        
     intermediate:
       +tags: "intermediate"
       +schema: STAGING
@@ -69,18 +67,6 @@ snapshots:
     +dbt_valid_to_current: "to_date('9999-12-31')"
     +docs:
       node_color: "#006400"
-
-
-seeds:
-  citi_bike:
-    dbt_project_evaluator_seeds:
-      +schema: DBT_PROJECT_EVALUATOR
-
-
-# dbt_project_evaluator macro to test project's development quality
-dispatch:
-  - macro_namespace: dbt
-    search_order: ['dbt_project_evaluator', 'dbt']
 
 
 flags:

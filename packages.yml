@@ -5,8 +5,5 @@ packages:
   - package: dbt-labs/audit_helper
     version: 0.14.0
 
-  - package: dbt-labs/dbt_project_evaluator
-    version: 2.0.2
-
   - package: dbt-labs/codegen
     version: 0.14.1
